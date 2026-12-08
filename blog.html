@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Jurídico - EGF Advocacia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="EGF Advocacia Logo" class="logo">
+            </a>
+            <nav class="main-nav">
+                <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+                <ul class="nav-links">
+                    <li><a href="index.html#inicio">Início</a></li>
+                    <li><a href="index.html#o-escritorio">Quem Somos</a></li>
+                    <li><a href="escritorios.html">Escritórios</a></li>
+                    <li><a href="index.html#areas-atuacao">Áreas de Atuação</a></li>
+                    <li><a href="blog.html" class="active">Blog Jurídico</a></li>
+                    <li><a href="index.html#encontre-nos" class="btn btn-contact-nav">Encontre-nos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="blog-section section-padding">
+            <div class="container">
+                <h2 style="margin-bottom:2.5rem;">Blog Jurídico</h2>
+                <div id="blog-grid" class="blog-grid">
+                    <!-- Os posts serão renderizados via paginação JS -->
+                </div>
+                <div id="blog-pagination" class="text-center" style="margin-bottom:40px; margin-top: 40px;"></div>
+            </div>
+
+        </section>        
+            
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content-wrapper container">
+            <div class="footer-column">
+                <h4>EGF Advocacia</h4>
+                <p>Soluções jurídicas com excelência, compromisso e inovação para proteger seus direitos e interesses.</p>
+                <div class="footer-social-icons">
+                    <!-- Adicione ícones de redes sociais se desejar -->
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="index.html#inicio">Início</a></li>
+                    <li><a href="index.html#o-escritorio">Sobre Nós</a></li>
+                    <li><a href="index.html#areas-atuacao">Áreas de Atuação</a></li>
+                    <li><a href="blog.html">Blog (Notícias)</a></li>
+                    <li><a href="index.html#encontre-nos">Unidades</a></li>
+                    <li><a href="index.html#encontre-nos">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Áreas de Atuação</h4>
+                <ul>
+                    <li><a href="#">Direito Administrativo</a></li>
+                    <li><a href="#">Direito Civil</a></li>
+                    <li><a href="#">Direito Empresarial</a></li>
+                    <li><a href="#">Direito Previdenciário</a></li>
+                    <li><a href="#">Direito Trabalhista</a></li>
+                    <li><a href="#">Direito Tributário</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contato</h4>
+                <address>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Prudente de Morais, 1500, Tirol, Natal/RN</p>
+                    <p><i class="fas fa-phone"></i> (84) 99949-2219</p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:contato@egfadvocacia.adv.br">contato@egfadvocacia.adv.br</a></p>
+                </address>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; <span id="currentYear"></span> Ezandro Gomes de França Advocacia. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Alternar modo escuro">
+        <i class="fas fa-moon"></i> <i class="fas fa-sun" style="display:none;"></i>
+    </button>
+
+    <script>
+        // Atualiza o ano no rodapé
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        // Dark mode toggle
+        document.getElementById('darkModeToggle').addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            var moon = this.querySelector('.fa-moon');
+            var sun = this.querySelector('.fa-sun');
+            if(document.body.classList.contains('dark-mode')) {
+                moon.style.display = 'none';
+                sun.style.display = '';
+            } else {
+                moon.style.display = '';
+                sun.style.display = 'none';
+            }
+        });
+        // Menu mobile toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            var navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+            this.setAttribute('aria-expanded', navLinks.classList.contains('active'));
+        });
+
+        // --- PAGINAÇÃO DO BLOG - VERSÃO SEM FETCH ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const blogGrid = document.getElementById('blog-grid');
+            const pagination = document.getElementById('blog-pagination');
+            const POSTS_PER_PAGE = 9;
+            let posts = [];
+            let currentPage = 1;
+
+            // Array de posts estáticos (será preenchido com dados reais)
+            const postsData = [
+                {
+                    title: "BPC/LOAS: Conheça as Novas Regras que Facilitam o Acesso ao Benefício",
+                    date: "2026-06-09",
+                    summary: "O Benefício de Prestação Continuada (BPC), também conhecido como LOAS, é fundamental para garantir a dignidade de milhares de idosos e pessoas com deficiência no Brasil. Recentemente, o Governo Federal, por meio de uma portaria conjunta do Ministério do Desenvolvimento...",
+                    image: "posts/imgs/post2026-06-09.jpg",
+                    url: "/posts/2026/06/2026-06-09-bpc-loas-conheca-as-novas-regras-que-facilitam-o-acesso-ao-benefício.html"
+                },
+                {
+                    title: "Tempo Fora da Sala de Aula Pode Aumentar o Valor da Aposentadoria do Professor? Entenda a Nova Decisão!",
+                    date: "2026-05-26",
+                    summary: "Se trabalhou fora da sala de aula, a TNU decidiu que essas contribuições devem ser incluídas no cálculo da aposentadoria do professor, aumentando seu valor. Professores já aposentados podem buscar revisão de seus benefícios...",
+                    image: "posts/imgs/post2026-05-26.png",
+                    url: "/posts/2026/05/2026-05-26-tempo-fora-sala-aula-aposentadoria-professor.html"
+                },
+                {
+                    title: "Mães: Nossas Primeiras e Maiores Defensoras",
+                    date: "2026-05-10",
+                    summary: "Nossas mães são nossas primeiras defensoras. Além de lutar pelos nossos direitos, nos guiam com justiça, dedicação e amor. A advocacia exige resiliência e empatia, valores que aprendemos na maternidade. A EGFAdvocacia homenageia todas as mães! 🌹⚖️...",
+                    image: "posts/imgs/post2026-05-10.png",
+                    url: "/posts/2026/05/2026-05-10-maes-nossas-primeiras-maiores-defensoras.html"
+                },
+                {
+                    title: "🚨 2 Provas de União Estável garantem Pensão por Morte para sempre? Entenda a regra! 💔",
+                    date: "2026-05-04",
+                    summary: "2 provas de convivência não garantem pensão vitalícia. Exigem-se 3 requisitos: 18 contribuições INSS, união de 2+ anos e idade 45+ do sobrevivente. Sem todos, a pensão tem prazo limitado. Busque advogado previdenciarista...",
+                    image: "posts/imgs/post2026-05-04.png",
+                    url: "/posts/2026/05/2026-05-04-uniao-estavel-pensao-morte.html"
+                },
+                {
+                    title: "\"Quanto tempo falta para eu me aposentar?\" ⏳ Entenda por que essa resposta não é tão simples!",
+                    date: "2026-04-28",
+                    summary: "Desde a Reforma da Previdência, calcular tempo de aposentadoria não é simples. Existem várias regras de transição. Cuidado com erros no CNIS e simulador do Meu INSS. Planejamento previdenciário garante o melhor resultado...",
+                    image: "posts/imgs/post2026-04-28.png",
+                    url: "/posts/2026/04/2026-04-28-quanto-tempo-falta-aposentar.html"
+                },
+                {
+                    title: "Diagnóstico de Autismo garante o BPC/LOAS automaticamente? Entenda a regra do INSS!",
+                    date: "2026-04-16",
+                    summary: "Diagnóstico de autismo não garante automaticamente o BPC/LOAS. O INSS exige avaliação da deficiência e comprovação de vulnerabilidade econômica (renda per capita ≤ 1/4 do salário mínimo e CadÚnico). Busque orientação de advogado previdenciarista.",
+                    image: "posts/imgs/post2026-04-16.png",
+                    url: "/posts/2026/04/2026-04-16-diagnostico-autismo-bpc-loas.html"
+                },
+                {
+                    title: "Professores podem passar a receber adicional de insalubridade e periculosidade! Entenda o que pode mudar",
+                    date: "2026-03-31",
+                    summary: "Uma proposta em análise na Câmara (PL 5264/25) pode trazer adicionais de insalubridade e periculosidade aos professores. Saiba como isso funcionaria, quem teria direito...",
+                    image: "posts/imgs/post2026-03-31.png",
+                    url: "/posts/2026/03/2026-03-31-professores-insalubridade-periculosidade.html"
+                },
+                {
+                    title: "STF bate o martelo: Visão Monocular é reconhecida como deficiência!",
+                    date: "2026-03-26",
+                    summary: "O STF validou a Lei 14.126/2021 que classifica visão monocular como deficiência visual. Conheça os direitos garantidos, benefícios previdenciários e a importância da avaliação biopsicossocial...",
+                    image: "posts/imgs/post2026-03-26.png",
+                    url: "/posts/2026/03/2026-03-26-stf-visao-monocular-deficiencia.html"
+                },
+                {
+                    title: "Vale a Pena Esperar Mais Tempo para Aumentar o Valor da Aposentadoria?",
+                    date: "2026-03-18",
+                    summary: "Saiba se vale a pena trabalhar mais tempo para aumentar sua aposentadoria. Entenda o cálculo da Reforma, quando esperar é vantajoso, e como o Planejamento Previdenciário pode maximizar seus ganhos...",
+                    image: "posts/imgs/post2026-03-18.png",
+                    url: "/posts/2026/03/2026-03-18-vale-a-pena-esperar-mais-tempo-para-aumentar-o-valor-da-aposentadoria.html"
+                },
+                {
+                    title: "30 Anos de Contribuição: Posso Pedir Aposentadoria?",
+                    date: "2026-03-09",
+                    summary: "Essa é uma das perguntas que mais chegam: com 30 anos de contribuição já consigo me aposentar? A resposta depende se você é homem ou mulher. Descubra as regras, exceções e a melhor estratégia...",
+                    image: "posts/imgs/post2026-03-09.png",
+                    url: "/posts/2026/03/2026-03-09-30-anos-contribuicao-aposentadoria.html"
+                },
+                {
+                    title: "Pensão por Morte para Filhos com Mais de 21 Anos: É Possível?",
+                    date: "2026-02-28",
+                    summary: "Uma das dúvidas mais comuns sobre pensão por morte é se o filho perde o benefício aos 21 anos. Conheça as regras gerais e as exceções especiais que podem manter ou conceder o direito...",
+                    image: "posts/imgs/post2026-02-28.png",
+                    url: "/posts/2026/02/2026-02-28-pensao-morte-filhos-maiores-21-anos.html"
+                },
+                {
+                    title: "Nova Lei Traz Mais Segurança e Proíbe Descontos Automáticos no INSS",
+                    date: "2026-02-22",
+                    summary: "A Lei nº 15.327/2026 proíbe descontos automáticos de mensalidades associativas na folha do INSS. Garante segurança, bloqueio de crédito consignado e restituição dos valores descontados indevidamente...",
+                    image: "posts/imgs/post2026-02-22.png",
+                    url: "/posts/2026/02/2026-02-22-nova-lei-seguranca-inss.html"
+                },
+                {
+                    title: "Carnaval Consciente: Direito de se Divertir",
+                    date: "2026-02-14",
+                    summary: "O Carnaval chegou! É tempo de alegria, mas lembre-se: a melhor folia é aquela vivida com responsabilidade. Confira as regras básicas de convivência e cidadania para aproveitar a festa com segurança...",
+                    image: "posts/imgs/post2026-02-14.png",
+                    url: "/posts/2026/02/2026-02-14-carnaval-consciente.html"
+                },
+                {
+                    title: "Ansiedade e Depressão: O Novo Recorde de Afastamentos no INSS em 2025",
+                    date: "2026-01-31",
+                    summary: "A saúde mental dos trabalhadores brasileiros acendeu um alerta vermelho. Em 2025, o Brasil registrou mais de 546 mil afastamentos por questões psicológicas, um aumento expressivo que reflete os desafios do ambiente corporativo...",
+                    image: "posts/imgs/post2026-01-31.png",
+                    url: "/posts/2026/01/2026-01-31-ansiedade-depressao-afastamentos-inss.html"
+                },
+                {
+                    title: "Dia dos Aposentados: Reconhecimento e Celebração de uma Jornada Brilhante",
+                    date: "2026-01-24",
+                    summary: "Celebramos aqueles que dedicaram anos de esforço, talento e resiliência. O dia 24 de janeiro reconhece quem deixou sua marca no mercado de trabalho. Aos nossos aposentados, obrigado por uma jornada brilhante...",
+                    image: "posts/imgs/post2026-01-24.png",
+                    url: "/posts/2026/01/2026-01-24-dia-dos-aposentados.html"
+                },
+                {
+                    title: "Ampliação do Conceito de Magistério: O Que Muda na Aposentadoria Especial do Professor?",
+                    date: "2026-01-11",
+                    summary: "A ampliação do conceito de magistério reconhece que a educação não se faz apenas na sala de aula. Confira como diretores, coordenadores e assessores pedagógicos ganham direito à aposentadoria especial...",
+                    image: "posts/imgs/post2026-01-11.png",
+                    url: "/posts/2026/01/2026-01-11-ampliacao-conceito-magistério-aposentadoria-especial-professor.html"
+                },
+                {
+                    title: "Fim da dúvida: STF limita o cálculo de 100% para aposentados por invalidez",
+                    date: "2025-12-20",
+                    summary: "O STF concluiu o julgamento do Tema 1.300 sobre o cálculo da aposentadoria por invalidez. A decisão confirma que o cálculo reduzido é constitucional. Entenda quem tem direito aos 100%...",
+                    image: "posts/imgs/post2025-12-20.png",
+                    url: "/posts/2025/12/2025-12-20-fim-da-duvida-stf-limita-calculo-100-aposentados-invalidez.html"
+                },
+                {
+                    title: "Contribuição INSS Abaixo do Mínimo: Saiba Como Ajustar e Não Perder Tempo de Aposentadoria",
+                    date: "2025-12-10",
+                    summary: "Desde a Reforma da Previdência, contribuições abaixo do mínimo não contam para aposentadoria. Conheça as 3 soluções: complementação, utilização e agrupamento de meses. Descubra como não perder tempo...",
+                    image: "posts/imgs/post2025-12-10.png",
+                    url: "/posts/2025/12/2025-12-10-contribuicao-inss-abaixo-minimo.html"
+                },
+                {
+                    title: "O governo federal está avaliando a possibilidade de revisar a forma de calcular as aposentadorias",
+                    date: "2025-11-29",
+                    summary: "O governo federal está avaliando revisar como calcula as aposentadorias. Entre as ideias estão excluir as 20% menores contribuições e revisar regras de transição. Entenda quem pode ser afetado...",
+                    image: "posts/imgs/post2025-11-29.png",
+                    url: "/posts/2025/11/2025-11-29-governo-avalia-revisar-calculo-aposentadorias.html"
+                },
+                {
+                    title: "INSS libera consulta do 13º salário para aposentados, pensionistas e demais beneficiários",
+                    date: "2025-11-17",
+                    summary: "INSS liberou consulta do 13º para beneficiários que começaram a receber após junho de 2025. Valor e data já podem ser conferidos no Meu INSS; calendário de pagamento em parcela única entre novembro e dezembro...",
+                    image: "posts/imgs/post2025-11-17.png",
+                    url: "/posts/2025/11/2025-11-17-inss-libera-consulta-13-salario.html"
+                },
+                {
+                    title: "📢 Atenção, segurados do INSS: prova de vida e prazo para evitar bloqueio",
+                    date: "2025-10-27",
+                    summary: "INSS notificou cerca de 4 milhões de beneficiários para realizar prova de vida. Quem recebeu tem 30 dias a partir de 24/10 para fazer o procedimento e evitar bloqueio do pagamento...",
+                    image: "posts/imgs/post2025-10-27.png",
+                    url: "/posts/2025/10/2025-10-27-prova-de-vida-inss.html"
+                },
+                {
+                    title: "Nova lei amplia licença-maternidade para 120 dias em casos de internação prolongada",
+                    date: "2025-10-03",
+                    summary: "Entrou em vigor uma nova norma que modifica a forma de contar a licença-maternidade e o pagamento do salário-maternidade quando a mãe ou o recém-nascido fica internado por um período mais longo...",
+                    image: "posts/imgs/post2025-10-03.png",
+                    url: "/posts/2025/10/2025-10-03-nova-lei-licenca-maternidade-120-dias.html"
+                },
+                {
+                    title: "STF vai julgar cálculo da aposentadoria por invalidez: o que isso muda para quem depende do benefício",
+                    date: "2025-09-22",
+                    summary: "O STF vai julgar as regras do cálculo da aposentadoria por invalidez. A decisão pode mudar o valor do benefício para milhares de segurados, equilibrando proteção social e sustentabilidade do sistema previdenciário...",
+                    image: "posts/imgs/post2025-09-22.png",
+                    url: "/posts/2025/09/2025-09-22-stf-julgamento-aposentadoria-invalidez.html"
+                },
+                {
+                    title: "Lei que acelera benefícios do INSS é sancionada",
+                    date: "2025-09-13",
+                    summary: "Foi sancionada, em 10 de setembro de 2025, a Lei nº 15.201/25, que institui um programa para agilizar a revisão de benefícios do INSS. A nova norma pretende reduzir a espera para serviços e processos administrativos junto ao instituto...",
+                    image: "posts/imgs/post2025-09-13.png",
+                    url: "/posts/2025/09/2025-09-13-lei-acelera-beneficios-inss.html"
+                },
+                {
+                    title: "Salário Mínimo para 2026 Está Projetado em R$ 1.631",
+                    date: "2025-09-03",
+                    summary: "O governo enviou ao Congresso, em 29 de agosto de 2025, o Projeto de Lei Orçamentária Anual (PLOA) para 2026. Entre outras previsões, o texto propõe elevar o salário mínimo nacional para R$ 1.631, um aumento de 7,44%...",
+                    image: "posts/imgs/post2025-09-03.png",
+                    url: "/posts/2025/09/2025-09-03-salario-minimo-2026-projecao.html"
+                },
+                {
+                    title: "Empresa de telefonia é condenada por danos morais a pagar R$ 2 mil por excesso de ligações a cliente",
+                    date: "2025-08-26",
+                    summary: "Uma empresa de telefonia foi condenada judicialmente após insistir em ligações excessivas oferecendo serviços a um cliente. A decisão fixou indenização de R$ 2 mil por danos morais...",
+                    image: "posts/imgs/post2025-08-26.png",
+                    url: "/posts/2025/08/2025-08-26-empresa-telefonia-danos-morais-ligacoes.html"
+                },
+                {
+                    title: "STF avalia concessão do BPC para mulheres vítimas de violência doméstica",
+                    date: "2025-08-18",
+                    summary: "O STF iniciou, no dia 8 de agosto de 2025, o julgamento virtual sobre o Tema 1370, que pode garantir o acesso ao Benefício de Prestação Continuada (BPC) a mulheres que sofrem violência doméstica...",
+                    image: "posts/imgs/post2025-08-18.png",
+                    url: "/posts/2025/08/2025-08-18-stf-bpc-mulheres-violencia-domestica.html"
+                },
+                {
+                    title: "Justiça fixa prazo de 90 dias para o INSS avaliar pedidos de acréscimo em benefícios",
+                    date: "2025-08-09",
+                    summary: "A Justiça Federal confirmou que o INSS deverá cumprir o prazo máximo de 90 dias para concluir a análise de solicitações de acréscimo de 25% em benefícios previdenciários...",
+                    image: "posts/imgs/post2025-08-09.png",
+                    url: "/posts/2025/08/2025-08-09-justica-fixa-prazo-inss-analise-acrescimo.html"
+                },
+                {
+                    title: "Fraudes no INSS: mais de um milhão de beneficiários aderiram ao acordo de ressarcimento",
+                    date: "2025-07-28",
+                    summary: "Mais de 1 milhão de aposentados e pensionistas já se inscreveram no programa de ressarcimento do INSS para receber valores descontados indevidamente...",
+                    image: "posts/imgs/post2025-07-28.png",
+                    url: "/posts/2025/07/2025-07-27-fraudes-no-inss-acordo-ressarcimento.html"
+                },
+                {
+                    title: "Justiça suspende empréstimos do INSS em nome de pessoas incapazes sem autorização judicial",
+                    date: "2025-07-22",
+                    summary: "Uma nova decisão do TRF-3 suspendeu a norma do INSS que permitia empréstimos consignados para incapazes sem autorização judicial. Entenda os riscos e o que muda para tutores e curadores...",
+                    image: "posts/imgs/post2025-07-22.png",
+                    url: "/posts/2025/07/2025-07-22-justica-suspende-emprestimos-inss-incapazes.html"
+                },
+                {
+                    title: "Fibromialgia agora é considerada deficiência!",
+                    date: "2025-07-12",
+                    summary: "O Senado aprovou um projeto de lei que reconhece a fibromialgia, a fadiga crônica e a síndrome de dor regional complexa como deficiências. Essa mudança significa mais direitos e garantias legais para quem convive com essas condições...",
+                    image: "posts/imgs/post2025-07-12.png",
+                    url: "/posts/2025/07/2025-07-12-fibromialgia-agora-e-deficiencia.html"
+                },
+                {
+                    title: "Vício em apostas vira motivo crescente de afastamento pelo INSS",
+                    date: "2025-07-03",
+                    summary: "Você sabia que o número de pedidos de auxílio-doença por vício em jogos de azar está crescendo rapidamente no Brasil? Segundo dados do INSS...",
+                    image: "posts/imgs/post2025-07-03.png",
+                    url: "/posts/2025/07/2025-07-03-vicio-em-apostas-afastamento-inss.html"
+                },
+                {
+                    title: "Mudanças no Auxílio-Doença: Agora a Análise Documental Pode Garantir Seu Benefício Por Mais Tempo!",
+                    date: "2025-06-23",
+                    summary: "O Governo Federal acaba de anunciar uma importante alteração para os segurados do INSS! Foi autorizada a ampliação da análise documental para concessão de auxílio-doença por período mais longo...",
+                    image: "posts/imgs/post2025-06-23.jpg",
+                    url: "/posts/2025/06/2025-06-23-mudancas-no-auxilio-doenca.html"
+                },
+                {
+                    title: "Decisão do STF afetará mulheres vítimas de violência",
+                    date: "2025-06-07",
+                    summary: "O Supremo Tribunal Federal (STF) está prestes a decidir se o Instituto Nacional do Seguro Social deve fornecer proteção previdenciária especial para mulheres vítimas de violência doméstica...",
+                    image: "posts/imgs/post2025-06-07.jpg",
+                    url: "/posts/2025/06/2025-06-07-decisao-do-stf-afetara-mulheres-vitimas-de-violencia.html"
+                },
+                {
+                    title: "Indenização para crianças afetadas com zika vírus",
+                    date: "2025-05-21",
+                    summary: "Soluções jurídicas com excelência, compromisso e inovação para proteger seus direitos e interesses. Conheça os direitos das vítimas de zika vírus...",
+                    image: "posts/imgs/post2025-05-21.jpg",
+                    url: "/posts/2025/05/2025-05-21-indenizacao-para-criancas-afetadas-com-zika-virus.html"
+                },
+                {
+                    title: "17 de Maio - Dia mundial da Internet",
+                    date: "2025-05-17",
+                    summary: "Soluções jurídicas com excelência, compromisso e inovação para proteger seus direitos e interesses. Saiba mais sobre os direitos digitais e a importância da internet...",
+                    image: "posts/imgs/post2025-05-17.jpg",
+                    url: "/posts/2025/05/2025-05-17-17-de-maio-dia-mundial-da-internet.html"
+                },
+                {
+                    title: "Feliz dia das Mães!",
+                    date: "2025-05-11",
+                    summary: "Soluções jurídicas com excelência, compromisso e inovação para proteger seus direitos e interesses. Celebrate o dia das mães com mensagens especiais...",
+                    image: "posts/imgs/post2025-05-11.jpg",
+                    url: "/posts/2025/05/2025-05-11-feliz-dia-das-maes.html"
+                }
+            ];
+
+            function renderPosts(page) {
+                blogGrid.innerHTML = '';
+                const start = (page - 1) * POSTS_PER_PAGE;
+                const end = start + POSTS_PER_PAGE;
+                const pagePosts = posts.slice(start, end);
+                
+                if (pagePosts.length === 0) {
+                    blogGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">Nenhuma notícia encontrada.</p>';
+                    return;
+                }
+                
+                pagePosts.forEach(post => {
+                    blogGrid.innerHTML += `
+                        <article class="blog-post-card">
+                            <img src="${post.image}" alt="Imagem do post" class="blog-post-image">
+                            <div class="blog-post-content">
+                                <h3>${post.title}</h3>
+                                <p class="post-meta">Publicado em <time datetime="${post.date}">${formatDate(post.date)}</time></p>
+                                <p>${post.summary}</p>
+                                <a href="${post.url}" class="read-more">Leia Mais</a>
+                            </div>
+                        </article>
+                    `;
+                });
+            }
+
+            function renderPagination() {
+                pagination.innerHTML = '';
+                const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
+                if (totalPages <= 1) return;
+                
+                let html = '';
+
+                if (currentPage > 1) {
+                    html += `<button class="blog-page-btn" data-page="${currentPage - 1}">&laquo;</button>`;
+                }
+
+                let start = Math.max(1, currentPage - 3);
+                let end = Math.min(totalPages, currentPage + 3);
+                if (currentPage <= 4) end = Math.min(7, totalPages);
+                if (currentPage > totalPages - 4) start = Math.max(1, totalPages - 6);
+
+                for (let i = start; i <= end; i++) {
+                    html += `<button class="blog-page-btn${i === currentPage ? ' active' : ''}" data-page="${i}">${i}</button>`;
+                }
+
+                if (currentPage < totalPages) {
+                    html += `<button class="blog-page-btn" data-page="${currentPage + 1}">&raquo;</button>`;
+                }
+
+                pagination.innerHTML = html;
+            }
+
+            function formatDate(dateStr) {
+                if (!dateStr) return '';
+                const [y, m, d] = dateStr.split('-');
+                if (y && m && d) return `${d}/${m}/${y}`;
+                return dateStr;
+            }
+
+            pagination.addEventListener('click', function(e) {
+                if (e.target.classList.contains('blog-page-btn')) {
+                    const page = parseInt(e.target.getAttribute('data-page'));
+                    if (!isNaN(page) && page !== currentPage) {
+                        currentPage = page;
+                        renderPosts(currentPage);
+                        renderPagination();
+                        window.scrollTo({ top: blogGrid.offsetTop - 60, behavior: 'smooth' });
+                    }
+                }
+            });
+
+            // Usa dados estáticos (sem fetch)
+            posts = postsData;
+            renderPosts(currentPage);
+            renderPagination();
+            
+            console.log('Blog carregado com', posts.length, 'posts');
+        });
+    </script>
+</body>
+</html>
