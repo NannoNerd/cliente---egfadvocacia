@@ -1,0 +1,64 @@
+{
+  "source": "ZIP original; commit 9a568349bfe62a896a69eb0d496339ecb4a0393808cd19ac42c92c9427fb76b9",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "ZIP",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "records",
+      "source": "ZIP e egf-noticias.json fornecido pelo dono",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none; owner confirmed the 2025-08-09 original is intentionally empty, with null article_html in the supplied catalog."
+    },
+    {
+      "capability": "media",
+      "source": "ZIP",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "authorization",
+      "source": "ZIP",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "offices",
+      "source": "ZIP",
+      "outcome": "preserve",
+      "status": "preserved_with_source_issue",
+      "next_action": "Owner approval required to fix original undefined escritoriosData listener; 24 units preserved, RN/Natal display checked."
+    },
+    {
+      "capability": "verification",
+      "source": "ZIP",
+      "outcome": "verify",
+      "status": "verified_with_known_source_issue",
+      "next_action": "All 40 routes HTTP 200, 36 original article documents compared, original images loaded, 9/9/9/9/1 pagination, dark-mode control where present, mobile menu and new-news flow checked. Owner accepted the original zero-byte page; original office listener issue awaits approval."
+    }
+  ],
+  "verification": {
+    "source_files": 114,
+    "hash_mismatches": 0,
+    "html_pages": 40,
+    "published_news": 37,
+    "complete_original_articles": 36,
+    "office_records": 24,
+    "test_news_removed": true,
+    "tests_passed": 12,
+    "owner_json_news_records": 37,
+    "owner_json_office_records": 24,
+    "owner_json_field_mismatches": 0,
+    "database_import_checksum": "d8bdb61e73a6b58d56f289bbe89f98d8",
+    "original_empty_page_accepted": true,
+    "validated_seed_regeneration_changed_files": 0,
+    "public_changes_beyond_news": "none"
+  }
+}

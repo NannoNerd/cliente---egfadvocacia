@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796758320838,
+      "tag": "0000_create_egf_news",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796758685808,
+      "tag": "0001_restrict_egf_news_writes",
+      "breakpoints": true
+    }
+  ]
+}
